@@ -1,55 +1,5 @@
 # Two-Glove Setup: Mouse Glove + IoT Servo Glove
 
-## Final architecture
-
-The two gloves are distinguished by using different BLE output types.
-
-### Mouse glove
-
-Existing `Test5.ino` behavior stays as-is:
-
-```text
-strain sensors + IMU
-        ↓
-Nano 33 BLE Rev2
-        ↓
-Test5 sensor / gesture logic
-        ↓
-BLE HID Mouse
-        ↓
-Windows
-```
-
-The laptop treats this glove as a normal Bluetooth mouse.
-
-### IoT servo glove
-
-The IoT glove does NOT send BLE HID mouse clicks.
-
-```text
-A0 / A1 strain sensors
-        ↓
-Nano 33 BLE Rev2
-        ↓
-Test5-style baseline / delta / slope detection
-        ↓
-custom BLE event
-
-A0 -> event 1
-A1 -> event 2
-        ↓
-Laptop Python bridge
-        ↓
-USB Serial
-        ↓
-Arduino UNO
-        ↓
-D9 / D10 servos
-```
-
-markdown
-# Two-Glove Setup: Mouse Glove + IoT Servo Glove
-
 두 개의 장갑을 서로 다른 BLE 방식으로 구분해서 사용하는 프로젝트입니다.
 
 ## 전체 구조
