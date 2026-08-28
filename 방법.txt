@@ -1,0 +1,2 @@
+cd /d "C:\Users\방하은\Desktop\IoT 최종 코드"
+py iot_glove_ble_to_uno.py --port COM9
